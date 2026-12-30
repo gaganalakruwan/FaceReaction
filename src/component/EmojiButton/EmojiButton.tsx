@@ -15,9 +15,17 @@ interface EmojiButtonProps {
   selected: number | null;
   onPress: (index: number) => void;
   disabled?: boolean;
+  size?: number;
 }
 
-export default function EmojiButton({ item, index, selected, onPress, disabled = false }: EmojiButtonProps) {
+export default function EmojiButton({
+  item,
+  index,
+  selected,
+  onPress,
+  disabled = false,
+  size = 80,
+}: EmojiButtonProps) {
   const scaleAnim = useRef(new Animated.Value(1)).current;
   const jumpAnim = useRef(new Animated.Value(0)).current;
   const opacityAnim = useRef(new Animated.Value(1)).current;
@@ -74,9 +82,10 @@ export default function EmojiButton({ item, index, selected, onPress, disabled =
 
   return (
     <Animated.View
-      className="items-center mx-2"
+      className="items-center"
       style={{
-        width: 100,
+        width: size + 40,
+        marginHorizontal: 12,
         opacity: opacityAnim,
         transform: [{ translateY: jumpAnim }, { scale: scaleAnim }, { rotate: spin }],
       }}
@@ -88,9 +97,9 @@ export default function EmojiButton({ item, index, selected, onPress, disabled =
         className="items-center justify-center bg-white border border-[#E5E5EA] rounded-full"
         style={[
           {
-            width: 80,
-            height: 80,
-            borderRadius: 40,
+            width: size,
+            height: size,
+            borderRadius: size / 2,
             ...Platform.select({
               ios: { shadowColor: '#000', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.1, shadowRadius: 6 },
               android: { elevation: 4 },
@@ -107,7 +116,7 @@ export default function EmojiButton({ item, index, selected, onPress, disabled =
           },
         ]}
       >
-        <Text style={{ fontSize: 44, lineHeight: Platform.OS === 'android' ? 54 : undefined }}>
+        <Text style={{ fontSize: size * 0.55, lineHeight: Platform.OS === 'android' ? size * 0.68 : undefined }}>
           {item.emoji}
         </Text>
       </TouchableOpacity>

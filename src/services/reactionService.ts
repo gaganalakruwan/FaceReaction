@@ -1,6 +1,3 @@
-import { SAVE_REACTION } from '../constants/api';
-import { Post } from '../services/apiService';
-
 // Types
 export interface ReactionType {
   id: number;
@@ -40,16 +37,3 @@ export const EMOJI_MAP: Record<number, ReactionType> = {
 };
 
 export const REACTION_LIST = Object.values(EMOJI_MAP);
-
-// API Calls
-// POST /api/reactions
-export const saveReaction = (
-  reactionId: number,
-  departmentId: number | null,
-  sectionId: number | null,
-) =>
-  Post<SaveReactionResponse>(SAVE_REACTION, {
-    reaction_id: reactionId,
-    department_id: departmentId,
-    section_id: sectionId,
-  });

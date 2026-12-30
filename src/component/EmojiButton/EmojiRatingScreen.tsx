@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, Modal, useWindowDimensions } from 'react-native';
 import EmojiButton from './EmojiButton';
-import CommentModal from '../Modal/CommentModal';
-import { REACTION_LIST, saveReaction } from '../../services/reactionService';
+import { REACTION_LIST } from '../../services/reactionService';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 const titleEn = 'How do you rate our service?';
@@ -10,10 +9,10 @@ const titleSi = 'ඔබ අපගේ සේවාව තක්සේරු ක�
 const titleTa = 'எங்கள் சேவையை நீங்கள் எப்படி மதிப்பிடுகிறீர்கள்?';
 
 interface Props {
-  department: string;
-  section: string;
-  departmentId: number;
-  sectionId: number;
+  department?: string;
+  section?: string;
+  departmentId: number | null;
+  sectionId: number | null;
   onReset?: () => void;
 }
 
@@ -27,56 +26,17 @@ export default function EmojiRatingScreen({
   const { width } = useWindowDimensions();
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [showThankYou, setShowThankYou] = useState(false);
-  const [showCommentModal, setShowCommentModal] = useState(false);
-  const [pendingReaction, setPendingReaction] = useState<number | null>(null);
-
-  const isPhone = width < 720;
+  const emojiSize = width >= 900 ? 120 : 80;
 
   const handleEmojiClick = (index: number) => {
     const reaction = REACTION_LIST[index];
     setSelectedId(reaction.id);
-    setPendingReaction(reaction.id);
-    setShowCommentModal(true);
-  };
-
-  // UPDATED: receives array of selected options
-  const handleSubmitWithComment = async (selectedOptions: string[]) => {
-    setShowCommentModal(false);
-    
-    try {
-      // Convert selected options to a readable string
-      const feedbackText = selectedOptions.join(', ');
-      await saveReaction(pendingReaction!, departmentId, sectionId, feedbackText);
-      setShowThankYou(true);
-      setTimeout(() => {
-        setShowThankYou(false);
-        setSelectedId(null);
-        setPendingReaction(null);
-        onReset?.();
-      }, 1500);
-    } catch (error) {
-      alert('Failed to save');
-      setShowCommentModal(false);
-    }
-  };
-
-  // User submitted WITHOUT selecting any option
-  const handleSubmitWithoutComment = async () => {
-    setShowCommentModal(false);
-    
-    try {
-      await saveReaction(pendingReaction!, departmentId, sectionId);
-      setShowThankYou(true);
-      setTimeout(() => {
-        setShowThankYou(false);
-        setSelectedId(null);
-        setPendingReaction(null);
-        onReset?.();
-      }, 1500);
-    } catch (error) {
-      alert('Failed to save');
-      setShowCommentModal(false);
-    }
+    setShowThankYou(true);
+    setTimeout(() => {
+      setShowThankYou(false);
+      setSelectedId(null);
+      onReset?.();
+    }, 1500);
   };
 
   const renderEmoji = (item: typeof REACTION_LIST[0], index: number) => (
@@ -87,6 +47,7 @@ export default function EmojiRatingScreen({
       selected={selectedId !== null ? REACTION_LIST.findIndex(r => r.id === selectedId) : null}
       onPress={handleEmojiClick}
       disabled={false}
+      size={emojiSize}
     />
   );
 
@@ -99,29 +60,10 @@ export default function EmojiRatingScreen({
       </View>
 
       <View className="px-[10px]">
-        {isPhone ? (
-          <>
-            <View className="flex-row justify-center items-start">
-              {REACTION_LIST.slice(0, 3).map((item, i) => renderEmoji(item, i))}
-            </View>
-            <View className="flex-row justify-center items-start mt-5">
-              {REACTION_LIST.slice(3, 5).map((item, i) => renderEmoji(item, i + 3))}
-            </View>
-          </>
-        ) : (
-          <View className="flex-row justify-center items-start">
-            {REACTION_LIST.map((item, i) => renderEmoji(item, i))}
-          </View>
-        )}
+        <View className="flex-row justify-center items-start">
+          {REACTION_LIST.map((item, i) => renderEmoji(item, i))}
+        </View>
       </View>
-
-      <CommentModal
-        visible={showCommentModal}
-        onClose={() => setShowCommentModal(false)}
-        onSubmitWithComment={handleSubmitWithComment}
-        onSubmitWithoutComment={handleSubmitWithoutComment}
-        departmentName={department}
-      />
 
       <Modal visible={showThankYou} transparent animationType="fade">
         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: 'rgba(0,0,0,0.4)' }}>
