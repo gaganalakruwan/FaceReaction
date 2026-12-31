@@ -92,8 +92,9 @@ export default function EmojiRatingScreen({
           <View style={{ width: '80%', backgroundColor: '#111', borderRadius: 25, padding: 30, alignItems: 'center' }}>
             <Image
               source={require('../../assets/company_logo.jpeg')}
-              style={{ width: 96, height: 96, borderRadius: 48, marginBottom: 15 }}
-              resizeMode="cover"
+              style={{ width: 140, height: 140, borderRadius: 70, marginBottom: 15, backgroundColor: '#fff' }}
+              resizeMode="contain"
+              resizeMethod="resize"
             />
             <Text style={{ fontSize: 28, fontWeight: 'bold', textAlign: 'center', color: '#fff' }}>
               ස්තූතියි! | நன்றி! | Thank You!
