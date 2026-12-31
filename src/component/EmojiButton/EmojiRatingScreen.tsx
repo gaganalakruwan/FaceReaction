@@ -22,8 +22,9 @@ export default function EmojiRatingScreen({
   const { width, height } = useWindowDimensions();
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [showThankYou, setShowThankYou] = useState(false);
-  const emojiSize = Math.min(300, Math.max(96, Math.min(width / 6.4, height / 3.2)));
-  const titleSize = emojiSize >= 250 ? 48 : emojiSize >= 120 ? 34 : 26;
+  const maxEmojiWidth = (width - 40) / 5 - 12;
+  const emojiSize = Math.min(300, Math.max(96, Math.min(maxEmojiWidth, height / 2.9)));
+  const titleSize = emojiSize >= 200 ? 46 : emojiSize >= 120 ? 36 : 26;
   const isLargeDisplay = width >= 900;
 
   const handleEmojiClick = (index: number) => {
@@ -54,7 +55,7 @@ export default function EmojiRatingScreen({
       <View
         className="items-center px-4"
         style={{
-          marginBottom: isLargeDisplay ? 48 : 26,
+          marginBottom: isLargeDisplay ? 24 : 16,
         }}
       >
         <Text
@@ -80,7 +81,7 @@ export default function EmojiRatingScreen({
       <View className="w-full px-[10px]">
         <View
           className="flex-row justify-center items-start"
-          style={{ gap: isLargeDisplay ? 14 : 4 }}
+          style={{ gap: isLargeDisplay ? 8 : 4 }}
         >
           {REACTION_LIST.map((item, i) => renderEmoji(item, i))}
         </View>
@@ -89,11 +90,11 @@ export default function EmojiRatingScreen({
       <Modal visible={showThankYou} transparent animationType="fade">
         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: 'rgba(0,0,0,0.4)' }}>
           <View style={{ width: '80%', backgroundColor: '#111', borderRadius: 25, padding: 30, alignItems: 'center' }}>
-            <Text style={{ fontSize: 50, marginBottom: 15 }}>❤️</Text>
-            <Text style={{ fontSize: 22, fontWeight: 'bold', textAlign: 'center', color: '#fff' }}>
+            <Text style={{ fontSize: 64, marginBottom: 15 }}>❤️</Text>
+            <Text style={{ fontSize: 28, fontWeight: 'bold', textAlign: 'center', color: '#fff' }}>
               ස්තූතියි! | நன்றி! | Thank You!
             </Text>
-            <Text style={{ fontSize: 14, color: '#fff', marginTop: 10, textAlign: 'center' }}>
+            <Text style={{ fontSize: 18, color: '#fff', marginTop: 10, textAlign: 'center' }}>
               Your feedback helps us improve.
             </Text>
           </View>

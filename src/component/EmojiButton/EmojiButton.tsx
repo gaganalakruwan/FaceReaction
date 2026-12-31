@@ -36,7 +36,7 @@ export default function EmojiButton({
   const isSelected = selected === index;
   const hasSelection = selected !== null;
   const isDimmed = hasSelection && !isSelected;
-  const isLargeSize = size >= 250;
+  const isLargeSize = size >= 180;
 
   const resetAnimations = useCallback(() => {
     Animated.parallel([
@@ -85,8 +85,8 @@ export default function EmojiButton({
     <Animated.View
       className="items-center"
       style={{
-        width: size + 20,
-        marginHorizontal: isLargeSize ? 18 : 8,
+        width: size + 10,
+        marginHorizontal: isLargeSize ? 6 : 4,
         opacity: opacityAnim,
         transform: [{ translateY: jumpAnim }, { scale: scaleAnim }, { rotate: spin }],
       }}
@@ -95,12 +95,14 @@ export default function EmojiButton({
         activeOpacity={0.9}
         onPress={handlePress}
         disabled={disabled}
-        className="items-center justify-center bg-[#111] border border-[#555] rounded-full"
+        className="items-center justify-center bg-[#111] rounded-full"
         style={[
           {
             width: size,
             height: size,
             borderRadius: size / 2,
+            borderColor: '#fff',
+            borderWidth: 5,
             ...Platform.select({
               ios: { shadowColor: '#000', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.1, shadowRadius: 6 },
               android: { elevation: 4 },
@@ -109,7 +111,7 @@ export default function EmojiButton({
           isSelected && {
             backgroundColor: '#222',
             borderColor: '#fff',
-            borderWidth: 3,
+            borderWidth: 8,
             ...Platform.select({
               ios: { shadowColor: '#000', shadowOpacity: 0.15, shadowRadius: 12 },
               android: { elevation: 15 },
@@ -119,8 +121,8 @@ export default function EmojiButton({
       >
         <Text
           style={{
-            fontSize: size * 0.68,
-            lineHeight: size * 0.72,
+            fontSize: size * 0.8,
+            lineHeight: size * 0.84,
             textAlign: 'center',
             includeFontPadding: false,
           }}
@@ -132,13 +134,13 @@ export default function EmojiButton({
       <View className="items-center mt-3" style={{ gap: 2 }}>
         <Text
           className="font-bold text-center"
-          style={{ color: '#fff', fontSize: isLargeSize ? 30 : 17 }}
+          style={{ color: '#fff', fontSize: isLargeSize ? 32 : 22 }}
         >
           {item.sinhala}
         </Text>
         <Text
           className="font-semibold text-center"
-          style={{ color: '#fff', fontSize: isLargeSize ? 28 : 16 }}
+          style={{ color: '#fff', fontSize: isLargeSize ? 30 : 20 }}
         >
           {item.tamil}
         </Text>
@@ -146,7 +148,7 @@ export default function EmojiButton({
           className="text-center uppercase"
           style={{
             color: '#fff',
-            fontSize: isLargeSize ? 26 : 14,
+            fontSize: isLargeSize ? 28 : 18,
             fontWeight: isSelected ? '800' : '500',
           }}
         >
