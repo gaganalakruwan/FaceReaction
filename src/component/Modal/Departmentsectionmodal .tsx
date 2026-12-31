@@ -115,7 +115,7 @@ export default function DepartmentSectionModal({
       return (
         <View className="items-center justify-center py-7 px-6" style={{ gap: 10 }}>
           <ActivityIndicator size="large" color="#4CAF50" />
-          <Text className="text-sm font-semibold text-[#8E8E93]">Loading departments…</Text>
+          <Text className="text-sm font-semibold text-white">Loading departments…</Text>
         </View>
       );
     }
@@ -129,8 +129,8 @@ export default function DepartmentSectionModal({
           >
             <Icon name="wifi-off" size={28} color="#FF3B30" />
           </View>
-          <Text className="text-[15px] font-extrabold text-[#1A1A2E]">Couldn't load departments</Text>
-          <Text className="text-[13px] text-[#8E8E93] text-center">{error}</Text>
+          <Text className="text-[15px] font-extrabold text-white">Couldn't load departments</Text>
+          <Text className="text-[13px] text-white text-center">{error}</Text>
           {onRetry && (
             <TouchableOpacity
               className="flex-row items-center bg-[#4CAF50] rounded-xl py-[9px] px-[18px] mt-1"
@@ -149,8 +149,8 @@ export default function DepartmentSectionModal({
       return (
         <View className="items-center justify-center py-7 px-6" style={{ gap: 10 }}>
           <Icon name="business-center" size={40} color="#C7C7CC" />
-          <Text className="text-[15px] font-extrabold text-[#1A1A2E]">No departments found</Text>
-          <Text className="text-[13px] text-[#8E8E93] text-center">Ask your system administrator to add departments.</Text>
+          <Text className="text-[15px] font-extrabold text-white">No departments found</Text>
+          <Text className="text-[13px] text-white text-center">Ask your system administrator to add departments.</Text>
           {onRetry && (
             <TouchableOpacity
               className="flex-row items-center bg-[#4CAF50] rounded-xl py-[9px] px-[18px] mt-1"
@@ -177,7 +177,7 @@ export default function DepartmentSectionModal({
           <StepDot active number={1} done={step === 'section'} label="Department" />
           <View
             className="flex-1 h-[2px] mb-5 mx-2"
-            style={{ backgroundColor: step === 'section' ? '#4CAF50' : '#E5E5EA' }}
+            style={{ backgroundColor: step === 'section' ? '#4CAF50' : '#555' }}
           />
           <StepDot active={step === 'section'} number={2} done={false} label="Section" />
         </View>
@@ -200,7 +200,7 @@ export default function DepartmentSectionModal({
                     key={dept.id}
                     className="flex-row items-center py-[14px] px-[14px] rounded-2xl mb-2 border-[1.5px]"
                     style={[
-                      { gap: 12, backgroundColor: '#F9F9FB', borderColor: 'transparent' },
+                      { gap: 12, backgroundColor: '#1C1C1E', borderColor: '#333' },
                       selectedDept?.id === dept.id && { backgroundColor: '#4CAF5010', borderColor: '#4CAF5040' },
                     ]}
                     onPress={() => goToSection(dept)}
@@ -217,16 +217,16 @@ export default function DepartmentSectionModal({
                       />
                     </View>
                     <View className="flex-1">
-                      <Text className="text-sm font-semibold text-[#1A1A2E]" numberOfLines={1}>{dept.name}</Text>
+                      <Text className="text-sm font-semibold text-white" numberOfLines={1}>{dept.name}</Text>
                       {dept.name_sinhala ? (
-                        <Text className="text-[11px] text-[#8E8E93] mt-[1px]" numberOfLines={1}>{dept.name_sinhala}</Text>
+                        <Text className="text-[11px] text-white mt-[1px]" numberOfLines={1}>{dept.name_sinhala}</Text>
                       ) : null}
-                      <Text className="text-[11px] text-[#C7C7CC] mt-[2px]" numberOfLines={1}>
+                      <Text className="text-[11px] text-white mt-[2px]" numberOfLines={1}>
                         {dept.sections.filter(s => s.is_active !== false).length} sections
                         {dept.users_count != null ? `  ·  ${dept.users_count} employees` : ''}
                       </Text>
                     </View>
-                    <Icon name="chevron-right" size={22} color="#C7C7CC" />
+                    <Icon name="chevron-right" size={22} color="#fff" />
                   </TouchableOpacity>
                 ))}
               </ScrollView>
@@ -252,7 +252,7 @@ export default function DepartmentSectionModal({
                 {activeSections.length === 0 ? (
                   <View className="items-center justify-center py-7 px-6" style={{ gap: 10 }}>
                     <Icon name="folder-open" size={32} color="#C7C7CC" />
-                    <Text className="text-[13px] text-[#8E8E93] text-center">No sections in this department</Text>
+                    <Text className="text-[13px] text-white text-center">No sections in this department</Text>
                   </View>
                 ) : (
                   activeSections.map(sec => (
@@ -260,14 +260,14 @@ export default function DepartmentSectionModal({
                       key={sec.id}
                       className="flex-row items-center py-[14px] px-[14px] rounded-2xl mb-2 border-[1.5px]"
                       style={[
-                        { gap: 12, backgroundColor: '#F9F9FB', borderColor: 'transparent' },
+                        { gap: 12, backgroundColor: '#1C1C1E', borderColor: '#333' },
                         selectedSection?.id === sec.id && { backgroundColor: '#4CAF5010', borderColor: '#4CAF5040' },
                       ]}
                       onPress={() => setSelectedSection(sec)}
                       activeOpacity={0.72}
                     >
                       <View className="rounded-full bg-[#4CAF50]" style={{ width: 10, height: 10, borderRadius: 5, marginLeft: 6 }} />
-                      <Text className="text-sm font-semibold text-[#1A1A2E]" numberOfLines={1}>{sec.name}</Text>
+                      <Text className="text-sm font-semibold text-white" numberOfLines={1}>{sec.name}</Text>
                       {selectedSection?.id === sec.id && (
                         <Icon name="check-circle" size={22} color="#4CAF50" />
                       )}
@@ -307,7 +307,7 @@ export default function DepartmentSectionModal({
         style={{ backgroundColor: 'rgba(0,0,0,0.48)' }}
       >
         <Animated.View
-          className="bg-white rounded-[28px] w-full overflow-hidden"
+          className="bg-black rounded-[28px] w-full overflow-hidden"
           style={[
             {
               maxWidth: 480,
@@ -330,11 +330,11 @@ export default function DepartmentSectionModal({
               <Icon name="location-city" size={22} color="#4CAF50" />
             </View>
             <View className="flex-1">
-              <Text className="text-lg font-extrabold text-[#1A1A2E]">Select Location</Text>
-              <Text className="text-xs text-[#8E8E93] mt-[2px]">Choose your department and section to begin</Text>
+              <Text className="text-lg font-extrabold text-white">Select Location</Text>
+              <Text className="text-xs text-white mt-[2px]">Choose your department and section to begin</Text>
             </View>
           </View>
-          <View className="h-[1px] bg-[#F0F0F5] mx-5 mb-[6px]" />
+          <View className="h-[1px] bg-[#333] mx-5 mb-[6px]" />
 
           {renderBody()}
         </Animated.View>
@@ -352,19 +352,19 @@ function StepDot({
       <View
         className="w-7 h-7 rounded-full items-center justify-center"
         style={[
-          { backgroundColor: '#E5E5EA' },
+          { backgroundColor: '#555' },
           active && { backgroundColor: '#4CAF50' },
           done && { backgroundColor: '#34C759' },
         ]}
       >
         {done
           ? <Icon name="check" size={12} color="#fff" />
-          : <Text className="text-xs font-bold" style={{ color: active ? '#fff' : '#8E8E93' }}>{number}</Text>
+          : <Text className="text-xs font-bold" style={{ color: active ? '#fff' : '#fff' }}>{number}</Text>
         }
       </View>
       <Text
         className="text-[11px] font-semibold"
-        style={{ color: active ? '#4CAF50' : '#8E8E93' }}
+        style={{ color: active ? '#4CAF50' : '#fff' }}
       >
         {label}
       </Text>

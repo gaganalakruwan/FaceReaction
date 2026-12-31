@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useCallback } from 'react';
 import { Animated, Text, TouchableOpacity, View, Platform } from 'react-native';
 
 interface EmojiButtonProps {
@@ -18,6 +18,8 @@ interface EmojiButtonProps {
   size?: number;
 }
 
+const springConfig = { useNativeDriver: true, speed: 20, bounciness: 8 };
+
 export default function EmojiButton({
   item,
   index,
@@ -34,16 +36,15 @@ export default function EmojiButton({
   const isSelected = selected === index;
   const hasSelection = selected !== null;
   const isDimmed = hasSelection && !isSelected;
+  const isLargeSize = size >= 250;
 
-  const springConfig = { useNativeDriver: true, speed: 20, bounciness: 8 };
-
-  const resetAnimations = () => {
+  const resetAnimations = useCallback(() => {
     Animated.parallel([
       Animated.spring(jumpAnim, { toValue: 0, ...springConfig }),
       Animated.spring(scaleAnim, { toValue: 1, ...springConfig }),
       Animated.spring(rotateAnim, { toValue: 0, ...springConfig }),
     ]).start();
-  };
+  }, [jumpAnim, rotateAnim, scaleAnim]);
 
   const handlePress = () => {
     if (disabled) return;
@@ -73,7 +74,7 @@ export default function EmojiButton({
       duration: 250,
       useNativeDriver: true,
     }).start();
-  }, [selected, isSelected, isDimmed]);
+  }, [selected, isSelected, isDimmed, opacityAnim, resetAnimations]);
 
   const spin = rotateAnim.interpolate({
     inputRange: [0, 1],
@@ -84,8 +85,8 @@ export default function EmojiButton({
     <Animated.View
       className="items-center"
       style={{
-        width: size + 40,
-        marginHorizontal: 12,
+        width: size + 20,
+        marginHorizontal: isLargeSize ? 18 : 8,
         opacity: opacityAnim,
         transform: [{ translateY: jumpAnim }, { scale: scaleAnim }, { rotate: spin }],
       }}
@@ -94,7 +95,7 @@ export default function EmojiButton({
         activeOpacity={0.9}
         onPress={handlePress}
         disabled={disabled}
-        className="items-center justify-center bg-white border border-[#E5E5EA] rounded-full"
+        className="items-center justify-center bg-[#111] border border-[#555] rounded-full"
         style={[
           {
             width: size,
@@ -106,38 +107,46 @@ export default function EmojiButton({
             }),
           },
           isSelected && {
-            backgroundColor: item.bg,
-            borderColor: item.color,
+            backgroundColor: '#222',
+            borderColor: '#fff',
             borderWidth: 3,
             ...Platform.select({
-              ios: { shadowColor: item.color, shadowOpacity: 0.5, shadowRadius: 15 },
+              ios: { shadowColor: '#000', shadowOpacity: 0.15, shadowRadius: 12 },
               android: { elevation: 15 },
             }),
           },
         ]}
       >
-        <Text style={{ fontSize: size * 0.55, lineHeight: Platform.OS === 'android' ? size * 0.68 : undefined }}>
+        <Text
+          style={{
+            fontSize: size * 0.68,
+            lineHeight: size * 0.72,
+            textAlign: 'center',
+            includeFontPadding: false,
+          }}
+        >
           {item.emoji}
         </Text>
       </TouchableOpacity>
 
       <View className="items-center mt-3" style={{ gap: 2 }}>
         <Text
-          className="text-[13px] font-bold text-center"
-          style={{ color: isSelected ? item.color : '#2C2C2E' }}
+          className="font-bold text-center"
+          style={{ color: '#fff', fontSize: isLargeSize ? 30 : 17 }}
         >
           {item.sinhala}
         </Text>
         <Text
-          className="text-xs font-semibold text-center"
-          style={{ color: isSelected ? item.color : '#48484A' }}
+          className="font-semibold text-center"
+          style={{ color: '#fff', fontSize: isLargeSize ? 28 : 16 }}
         >
           {item.tamil}
         </Text>
         <Text
-          className="text-[11px] text-center uppercase"
+          className="text-center uppercase"
           style={{
-            color: isSelected ? item.color : '#8E8E93',
+            color: '#fff',
+            fontSize: isLargeSize ? 26 : 14,
             fontWeight: isSelected ? '800' : '500',
           }}
         >

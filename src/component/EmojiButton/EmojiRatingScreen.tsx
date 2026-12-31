@@ -17,16 +17,14 @@ interface Props {
 }
 
 export default function EmojiRatingScreen({
-  department,
-  section,
-  departmentId,
-  sectionId,
   onReset,
 }: Props) {
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [showThankYou, setShowThankYou] = useState(false);
-  const emojiSize = width >= 900 ? 120 : 80;
+  const emojiSize = Math.min(300, Math.max(96, Math.min(width / 6.4, height / 3.2)));
+  const titleSize = emojiSize >= 250 ? 48 : emojiSize >= 120 ? 34 : 26;
+  const isLargeDisplay = width >= 900;
 
   const handleEmojiClick = (index: number) => {
     const reaction = REACTION_LIST[index];
@@ -52,27 +50,50 @@ export default function EmojiRatingScreen({
   );
 
   return (
-    <SafeAreaView className="flex-1 bg-[#F8F9FA] justify-center">
-      <View className="items-center mb-[60px]">
-        <Text className="text-xl font-bold text-[#1C1C1E] mt-[15px] text-center">{titleSi}</Text>
-        <Text className="text-lg font-bold text-[#1C1C1E] mt-2 text-center">{titleTa}</Text>
-        <Text className="text-xl font-semibold text-[#3A3A3C] mt-2 text-center">{titleEn}</Text>
+    <SafeAreaView className="flex-1 bg-black" style={{ justifyContent: 'center' }}>
+      <View
+        className="items-center px-4"
+        style={{
+          marginBottom: isLargeDisplay ? 48 : 26,
+        }}
+      >
+        <Text
+          className="font-bold text-white mt-[15px] text-center"
+          style={{ fontSize: titleSize }}
+        >
+          {titleSi}
+        </Text>
+        <Text
+          className="font-bold text-white mt-2 text-center"
+          style={{ fontSize: titleSize - 2 }}
+        >
+          {titleTa}
+        </Text>
+        <Text
+          className="font-semibold text-white mt-2 text-center"
+          style={{ fontSize: titleSize }}
+        >
+          {titleEn}
+        </Text>
       </View>
 
-      <View className="px-[10px]">
-        <View className="flex-row justify-center items-start">
+      <View className="w-full px-[10px]">
+        <View
+          className="flex-row justify-center items-start"
+          style={{ gap: isLargeDisplay ? 14 : 4 }}
+        >
           {REACTION_LIST.map((item, i) => renderEmoji(item, i))}
         </View>
       </View>
 
       <Modal visible={showThankYou} transparent animationType="fade">
         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: 'rgba(0,0,0,0.4)' }}>
-          <View style={{ width: '80%', backgroundColor: 'white', borderRadius: 25, padding: 30, alignItems: 'center' }}>
+          <View style={{ width: '80%', backgroundColor: '#111', borderRadius: 25, padding: 30, alignItems: 'center' }}>
             <Text style={{ fontSize: 50, marginBottom: 15 }}>❤️</Text>
-            <Text style={{ fontSize: 22, fontWeight: 'bold', textAlign: 'center' }}>
+            <Text style={{ fontSize: 22, fontWeight: 'bold', textAlign: 'center', color: '#fff' }}>
               ස්තූතියි! | நன்றி! | Thank You!
             </Text>
-            <Text style={{ fontSize: 14, color: '#666', marginTop: 10, textAlign: 'center' }}>
+            <Text style={{ fontSize: 14, color: '#fff', marginTop: 10, textAlign: 'center' }}>
               Your feedback helps us improve.
             </Text>
           </View>

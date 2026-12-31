@@ -11,10 +11,10 @@ import Navigation from './src/navigations/Navigation';
 
 const App = () => {
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
+    <GestureHandlerRootView style={{ flex: 1, backgroundColor: '#000' }}>
       <Provider store={store}>
         <PersistGate loading={null} persistor={persistor}>
-          <SafeAreaProvider>
+          <SafeAreaProvider style={{ flex: 1, backgroundColor: '#000' }}>
             <Navigation />
           </SafeAreaProvider>
         </PersistGate>
