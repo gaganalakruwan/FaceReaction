@@ -10,14 +10,6 @@ export default function HomeScreen() {
     <View className="flex-1 bg-black">
       <StatusBar barStyle="light-content" backgroundColor="#000" />
 
-      <View className="items-center" style={{ paddingTop: 30 }}>
-        <Image
-          source={require('../../assets/company_logo.jpeg')}
-          style={{ width: 96, height: 96, borderRadius: 48 }}
-          resizeMode="cover"
-        />
-      </View>
-
       <View className="flex-1">
         <EmojiRatingScreen departmentId={null} sectionId={null} />
       </View>

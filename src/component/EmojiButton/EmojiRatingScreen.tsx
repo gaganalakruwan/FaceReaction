@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, Modal, useWindowDimensions } from 'react-native';
+import { View, Text, Modal, Image, useWindowDimensions } from 'react-native';
 import EmojiButton from './EmojiButton';
 import { REACTION_LIST } from '../../services/reactionService';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -22,7 +22,7 @@ export default function EmojiRatingScreen({
   const { width, height } = useWindowDimensions();
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [showThankYou, setShowThankYou] = useState(false);
-  const maxEmojiWidth = (width - 40) / 5 - 12;
+  const maxEmojiWidth = (width - 120) / 5 - 16;
   const emojiSize = Math.min(300, Math.max(96, Math.min(maxEmojiWidth, height / 2.9)));
   const titleSize = emojiSize >= 200 ? 46 : emojiSize >= 120 ? 36 : 26;
   const isLargeDisplay = width >= 900;
@@ -51,7 +51,7 @@ export default function EmojiRatingScreen({
   );
 
   return (
-    <SafeAreaView className="flex-1 bg-black" style={{ justifyContent: 'center' }}>
+    <SafeAreaView className="flex-1 bg-black" style={{ justifyContent: 'flex-start', paddingTop: 0 }}>
       <View
         className="items-center px-4"
         style={{
@@ -78,7 +78,7 @@ export default function EmojiRatingScreen({
         </Text>
       </View>
 
-      <View className="w-full px-[10px]">
+      <View className="w-full px-8">
         <View
           className="flex-row justify-center items-start"
           style={{ gap: isLargeDisplay ? 8 : 4 }}
@@ -88,9 +88,13 @@ export default function EmojiRatingScreen({
       </View>
 
       <Modal visible={showThankYou} transparent animationType="fade">
-        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: 'rgba(0,0,0,0.4)' }}>
+        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#00000066' }}>
           <View style={{ width: '80%', backgroundColor: '#111', borderRadius: 25, padding: 30, alignItems: 'center' }}>
-            <Text style={{ fontSize: 64, marginBottom: 15 }}>❤️</Text>
+            <Image
+              source={require('../../assets/company_logo.jpeg')}
+              style={{ width: 96, height: 96, borderRadius: 48, marginBottom: 15 }}
+              resizeMode="cover"
+            />
             <Text style={{ fontSize: 28, fontWeight: 'bold', textAlign: 'center', color: '#fff' }}>
               ස්තූතියි! | நன்றி! | Thank You!
             </Text>
