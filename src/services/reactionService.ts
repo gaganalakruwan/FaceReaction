@@ -1,4 +1,3 @@
-// Types
 export interface ReactionType {
   id: number;
   type: string;
@@ -33,7 +32,7 @@ export const EMOJI_MAP: Record<number, ReactionType> = {
   2: { id: 2, type: 'Good', emoji: '🙂', sinhala: 'හොඳයි', tamil: 'சிறந்த', color: '#34C759', bg: '#EDFFF2' },
   3: { id: 3, type: 'Average', emoji: '😐', sinhala: 'සාමාන්‍යය', tamil: 'சராசரி', color: '#FFCC00', bg: '#FFFBEC' },
   4: { id: 4, type: 'Poor', emoji: '🙁', sinhala: 'දුර්වලයි', tamil: 'மோசமான', color: '#FF9500', bg: '#FFF6EC' },
-  5: { id: 5, type: 'Very Poor', emoji: '☹️', sinhala: 'ඉතා දුර්වලයි', tamil: 'மிகவும் மோசமான', color: '#FF3B30', bg: '#FFF0EF' },
+  5: { id: 5, type: 'Very Poor', emoji: '😡', sinhala: 'ඉතා දුර්වලයි', tamil: 'மிகவும் மோசமான', color: '#FF3B30', bg: '#FFF0EF' },
 };
 
 export const REACTION_LIST = Object.values(EMOJI_MAP);

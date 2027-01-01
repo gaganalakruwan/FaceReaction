@@ -1,8 +1,11 @@
 import React, { useState } from 'react';
-import { View, Text, Modal, Image, useWindowDimensions } from 'react-native';
+import { Alert, View, Text, Modal, Image, useWindowDimensions } from 'react-native';
+import { useSelector } from 'react-redux';
 import EmojiButton from './EmojiButton';
 import { REACTION_LIST } from '../../services/reactionService';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { submitFeedback } from '../../services/apiService';
+import { RootState } from '../../services/store/store';
 
 const titleEn = 'How do you rate our service?';
 const titleSi = 'ඔබ අපගේ සේවාව තක්සේරු කරන්නේ කෙසේද?';
@@ -20,22 +23,38 @@ export default function EmojiRatingScreen({
   onReset,
 }: Props) {
   const { width, height } = useWindowDimensions();
+  const token = useSelector((state: RootState) => state.auth.token);
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [showThankYou, setShowThankYou] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const maxEmojiWidth = (width - 120) / 5 - 16;
   const emojiSize = Math.min(300, Math.max(96, Math.min(maxEmojiWidth, height / 2.9)));
   const titleSize = emojiSize >= 200 ? 46 : emojiSize >= 120 ? 36 : 26;
   const isLargeDisplay = width >= 900;
 
-  const handleEmojiClick = (index: number) => {
+  const handleEmojiClick = async (index: number) => {
+    if (submitting || !token) {
+      return;
+    }
+
     const reaction = REACTION_LIST[index];
-    setSelectedId(reaction.id);
-    setShowThankYou(true);
-    setTimeout(() => {
-      setShowThankYou(false);
-      setSelectedId(null);
-      onReset?.();
-    }, 1500);
+    setSubmitting(true);
+
+    try {
+      const rating = 6 - reaction.id;
+      await submitFeedback(token, rating);
+      setSelectedId(reaction.id);
+      setShowThankYou(true);
+      setTimeout(() => {
+        setShowThankYou(false);
+        setSelectedId(null);
+        setSubmitting(false);
+        onReset?.();
+      }, 1500);
+    } catch {
+      setSubmitting(false);
+      Alert.alert('Feedback failed', 'Please try again.');
+    }
   };
 
   const renderEmoji = (item: typeof REACTION_LIST[0], index: number) => (
@@ -45,7 +64,7 @@ export default function EmojiRatingScreen({
       index={index}
       selected={selectedId !== null ? REACTION_LIST.findIndex(r => r.id === selectedId) : null}
       onPress={handleEmojiClick}
-      disabled={false}
+      disabled={submitting}
       size={emojiSize}
     />
   );

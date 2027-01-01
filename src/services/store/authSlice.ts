@@ -23,6 +23,7 @@ export interface AuthCompany {
 
 export interface AuthState {
   token: string | null;
+  branch: string | null;
   user: AuthUser | null;
   company: AuthCompany | null;
   selection: DeptSelection | null;
@@ -31,6 +32,7 @@ export interface AuthState {
 // Initial state
 const initialState: AuthState = {
   token: null,
+  branch: null,
   user: null,
   company: null,
   selection: null,
@@ -44,11 +46,12 @@ const authSlice = createSlice({
   reducers: {
     setAuth: (
       state,
-      action: PayloadAction<{ token: string; user: AuthUser; company: AuthCompany }>,
+      action: PayloadAction<{ token: string; branch: string }>,
     ) => {
       state.token = action.payload.token;
-      state.user = action.payload.user;
-      state.company = action.payload.company;
+      state.branch = action.payload.branch;
+      state.user = null;
+      state.company = null;
     },
 
     // Saves the department and section
@@ -59,6 +62,7 @@ const authSlice = createSlice({
     // Called on logout - wipes everything
     clearAuth: (state) => {
       state.token = null;
+      state.branch = null;
       state.user = null;
       state.company = null;
       state.selection = null;

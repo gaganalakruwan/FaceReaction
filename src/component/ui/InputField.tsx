@@ -12,15 +12,16 @@ interface InputFieldProps extends TextInputProps {
   onRightPress?: () => void;
   containerStyle?: ViewStyle;
   icon?: React.ReactNode;
+  dark?: boolean;
 }
 
 export default function InputField({
   label, error, hint, rightLabel, onRightPress,
-  containerStyle, icon, ...props
+  containerStyle, icon, dark = false, ...props
 }: InputFieldProps) {
   const [focused, setFocused] = useState(false);
 
-  const borderColor = error ? '#FF3B30' : focused ? '#4CAF50' : '#E5E5EA';
+  const borderColor = error ? '#FF3B30' : focused ? '#4CAF50' : dark ? '#444' : '#E5E5EA';
 
   return (
     <View className="mb-4" style={containerStyle}>
@@ -28,7 +29,11 @@ export default function InputField({
       {(label || rightLabel) && (
         <View className="flex-row justify-between mb-1.5">
           {label && (
-            <Text className="text-[13px] font-bold text-[#1A1A2E]">{label}</Text>
+            <Text
+              className={`text-[13px] font-bold ${dark ? 'text-white' : 'text-[#1A1A2E]'}`}
+            >
+              {label}
+            </Text>
           )}
           {rightLabel && (
             <TouchableOpacity onPress={onRightPress}>
@@ -43,15 +48,15 @@ export default function InputField({
       )}
 
       <View
-        className="flex-row items-center rounded-xl bg-[#FAFAFA] px-3.5"
+        className={`flex-row items-center rounded-xl px-3.5 ${dark ? 'bg-[#222]' : 'bg-[#FAFAFA]'}`}
         style={{ borderWidth: 1.5, borderColor }}
       >
         {icon && (
           <View className="mr-2">{icon}</View>
         )}
         <TextInput
-          className="flex-1 text-[15px] text-[#1A1A2E] py-3"
-          placeholderTextColor="#BCBCBC"
+          className={`flex-1 text-[15px] py-3 ${dark ? 'text-white' : 'text-[#1A1A2E]'}`}
+          placeholderTextColor={dark ? '#777' : '#BCBCBC'}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           {...props}

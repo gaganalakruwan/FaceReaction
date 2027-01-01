@@ -1,7 +1,10 @@
 import React from 'react';
 import { DefaultTheme, NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
+import { useSelector } from 'react-redux';
+import { RootState } from '../services/store/store';
 import Home from '../screens/Home/Home';
+import Login from '../screens/Login/Login';
 
 const Stack = createStackNavigator();
 const DarkTheme = {
@@ -15,10 +18,16 @@ const DarkTheme = {
 };
 
 const Navigation = () => {
+  const token = useSelector((state: RootState) => state.auth.token);
+
   return (
     <NavigationContainer theme={DarkTheme}>
       <Stack.Navigator screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="Home" component={Home} />
+        {token ? (
+          <Stack.Screen name="Home" component={Home} />
+        ) : (
+          <Stack.Screen name="Login" component={Login} />
+        )}
       </Stack.Navigator>
     </NavigationContainer>
   );
